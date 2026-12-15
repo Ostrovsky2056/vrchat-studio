@@ -4,7 +4,7 @@
 
 [English overview](#english-overview) · [快速开始](#快速开始) · [验证范围](#验证范围) · [MIT License](LICENSE)
 
-**当前版本：v0.1.1 · 支持的商品平台：BOOTH**
+**当前版本：v0.1.2 · 支持的商品平台：BOOTH**
 
 VRChat Studio 是给 Codex 等支持 Agent Skills 的工具用的制作工作流。不绑定 Blender：你可以从草图开始，也可以导入有合法使用权的 FBX，直接做适配和验收。它记住每一版验过什么、哪些功能还没实测，以及老买家如何升级。
 
@@ -21,29 +21,30 @@ VRChat Studio 是给 Codex 等支持 Agent Skills 的工具用的制作工作流
 
 ## 快速开始
 
-从你要工作的项目目录运行：
+把 Skill 安装到 Codex 的用户目录，和商品仓库分开（macOS / Linux）：
 
 ```sh
-git clone https://github.com/Ostrovsky2056/vrchat-studio.git .agents/skills/vrchat-studio
+mkdir -p "$HOME/.agents/skills"
+git clone https://github.com/Ostrovsky2056/vrchat-studio.git "$HOME/.agents/skills/vrchat-studio"
 ```
 
-在该项目中打开 Codex，调用 `$vrchat-studio`。非 Codex 宿主可以直接指定读取 [SKILL.md](SKILL.md)。先试一个不涉及上架的请求：
+再打开你的商品项目，在 Codex 中调用 `$vrchat-studio`。非 Codex 宿主可以直接指定读取 [SKILL.md](SKILL.md)。先试一个不涉及上架的请求：
 
 > 用 `$vrchat-studio` 做一件 PC VRChat 的冬季短披肩。我已有合法的目标头像和 FBX，不用重新建模。先输出适配计划和测试包，用正侧背、抬手、低头的证据验收；停在 BOOTH 草稿，不发布。
 
 ### 两个可独立运行的检查
 
-在上面安装 Skill 的同一项目目录运行（Python 3.9+，无额外依赖）：
+从任意目录运行（Python 3.9+，无额外依赖）：
 
 ```sh
-python3 .agents/skills/vrchat-studio/scripts/doctor.py /path/to/unity-project
-python3 .agents/skills/vrchat-studio/scripts/release_gate.py /path/to/release.json
+python3 "$HOME/.agents/skills/vrchat-studio/scripts/doctor.py" /path/to/unity-project
+python3 "$HOME/.agents/skills/vrchat-studio/scripts/release_gate.py" /path/to/release.json
 ```
 
 - **`doctor.py`**：只读检查 Unity 工程结构、编辑器版本和声明的包。不安装软件或修改工程。
 - **`release_gate.py`**：对照 [发布记录格式](references/manifest.md) 检查最终 ZIP 的 SHA-256 和对应证据。包改了，旧证据不会自动算数。脚本通过不代表获得了发布授权。
 
-Windows 上如果没有 `python3` 命令，可用 `py -3`。
+Windows 上可把 Skill 放在 `%USERPROFILE%\.agents\skills\vrchat-studio`，用 `py -3` 运行脚本。团队若需把 Skill 随产品仓库提交，应复制固定版本的文件，不复制 `.git`。
 
 ## 商品项目如何用 Git
 
@@ -59,7 +60,7 @@ Windows 上如果没有 `python3` 命令，可用 `py -3`。
 
 **VRChat Studio** is an Agent Skill for creating VRChat products: outfits, hair, accessories, worlds, and source assets. It guides market research, original design, tool-agnostic asset production, evidence-based QA, buyer documentation, and listing updates. **BOOTH is the only marketplace supported in the v0.1 series.**
 
-Clone the repository into `.agents/skills/vrchat-studio` in your project, then invoke `$vrchat-studio`. Start with a prototype or a draft and explicitly specify which results you need. Blender is optional; a legally usable model can be imported directly. The included scripts check Unity project metadata and the consistency of release evidence. They don't validate live multiplayer, upload assets, or publish listings.
+Install the Skill in your user-level `$HOME/.agents/skills/vrchat-studio`, separately from the product repository, then invoke `$vrchat-studio` from the product project. Start with a prototype or a draft and explicitly specify which results you need. Blender is optional; a legally usable model can be imported directly. The included scripts check Unity project metadata and the consistency of release evidence. They don't validate live multiplayer, upload assets, or publish listings.
 
 [Workflow](SKILL.md) · [QA guide](references/qa-release.md) · [BOOTH listing and upgrade guide](references/listing-updates.md)
 
