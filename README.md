@@ -200,4 +200,3 @@ git tag -a v0.1.0 -m "Release v0.1.0"
 [Skill 入口](SKILL.md) · [工具脚本](scripts/) · [测试](tests/) · [贡献建议与问题](https://github.com/Ostrovsky2056/vrchat-studio/issues)
 
 MIT。与 VRChat 或 BOOTH 无官方关联。
-

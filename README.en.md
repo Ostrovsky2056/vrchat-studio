@@ -34,4 +34,3 @@ python3 "$HOME/.agents/skills/vrchat-studio/scripts/release_gate.py" "/path/to/r
 A green release check means the evidence matches the artifact, not that a player tested it or a seller approved publication. Use `feature/vX.Y.Z` → `release/vX.Y.Z` → `main` → tag. See [Git workflow](references/git-workflow.md), [QA](references/qa-release.md), and [BOOTH updates](references/listing-updates.md).
 
 The preflight has been used on a Windows Unity project and the release gate has seven automated tests. A fresh product has not yet been taken through live multiplayer and BOOTH publication using this Skill end to end. This repository does not include avatars, VRChat SDKs, or paid assets. Not affiliated with VRChat or BOOTH.
-
