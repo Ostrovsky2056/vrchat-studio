@@ -1,0 +1,6 @@
+# Research and original design
+
+- Set exact audience and use case. Take a small, dated sample of comparable BOOTH public listings. Record URL, list price, included assets, supported versions, setup friction and visible aesthetics. Read product imagery before judging visual similarities; prices and likes are not revenue or sales. Use public reads within BOOTH limits; no scraping behind a sign-in or downloading paid packs.
+- Convert real-world references into separate observations: silhouette, seam placement, fabric, closure, trims; produce an original sketch rather than copying any one brand. For an outfit with an accent accessory, choose one focal point and explicitly reduce competing detail.
+- Sample brief: a short winter cape with side vents, body clearance while raising both arms, a low fleece collar compatible with short hair, and one custom fastening. Show wool at a scale that reads at medium distance; sparkle must not hide the product.
+- Define deliverables and trade-offs: supported avatar/variant, tests to run, disallowed claims, expected setup and photography, what is not bundled. Flag if a compatible base avatar is not legally available. Use proxies internally only; don't market a proxy as an actual fit.
