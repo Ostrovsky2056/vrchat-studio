@@ -1,19 +1,63 @@
 # VRChat Studio
 
-可开源审阅版 v0.1.0。把 VRChat 数字商品从选品推进到可验证交付。支持衣服、发型、小物、场景和纯 3D 素材。建模软件可替换；已有合法模型可跳过建模。可使用 Unity 批处理，不强制安装 MCP。
+**把 VRChat 衣服、发型、小物和场景，从设计稿做成买家能安装、能验证的商品。**
 
-## 支持的平台
+[English overview](#english-overview) · [快速开始](#快速开始) · [验证范围](#验证范围) · [MIT License](LICENSE)
 
-v0.1 只支持 BOOTH 商品发布与版本更新流程；其他市场尚未实现。
+**当前版本：v0.1 · 支持的商品平台：BOOTH**
 
-## 使用
-把 vrchat-studio 文件夹复制到当前项目的 .agents/skills/，或复制到自己的 Codex skills 目录。尚未安装到任何全局环境。示例：
-> 用 vrchat-studio 做一个支持 PC VRChat 的合照道具。目标是生成 Blender 或等效源文件、Unity 测试包和日文商品页草稿，不发布。
+VRChat Studio 是给 Codex 等支持 Agent Skills 的工具用的制作工作流。不绑定 Blender：你可以从草图开始，也可以导入有合法使用权的 FBX，直接做适配和验收。它记住每一版验过什么、哪些功能还没实测，以及老买家如何升级。
 
-命令：python vrchat-studio/scripts/release_gate.py <外部工作目录中的 release.json>
-测试：python -m unittest discover -s vrchat-studio/tests -v
+## 从想法到交付
 
-自动检查只在本地校验记录、文件和哈希，不连接账号、不安装软件、不上传。样例测试使用虚构资产，不代表已在 VRChat、Unity 或 BOOTH 跑通此 Skill。没有附带商城商品、付费头像、SDK、截图、账号或第三方素材。独立编写，采用 [MIT License](LICENSE)。本项目与 BOOTH、VRChat 无官方关联。
+| 阶段 | 会留下什么 |
+| --- | --- |
+| 选品与设计 | 同类商品证据、原创设计稿、目标头像与版本、明确的验收条件 |
+| 建模或导入 | 可编辑源文件、可复查的导出和渲染；已有模型可跳过建模 |
+| Unity 与 VRChat 验收 | 按商品类型记录穿模、挂点、菜单、碰撞或同步测试，分清本地和联机结果 |
+| BOOTH 发布与更新 | 下载 ZIP、日文安装和升级说明、商品文案、上架后的价格和版本核对 |
 
-Unity 预检：python vrchat-studio/scripts/doctor.py <Unity 项目目录>。仅报告工程结构、编辑器版本和声明的 SDK，不宣称实际安装实例可用。如使用已有合法模型，不需要安装 Blender。
+举例：**披肩**要看抬手时上臂是否穿出布料，低头时发尾会不会卡住领口；**合照道具**要从另一位玩家的画面确认能看到同一轮倒数。两者都不是看一张漂亮渲染图就算验收通过。
+
+## 快速开始
+
+从你要工作的项目目录运行：
+
+```sh
+git clone https://github.com/Ostrovsky2056/vrchat-studio.git .agents/skills/vrchat-studio
+```
+
+在该项目中打开 Codex，调用 `$vrchat-studio`。非 Codex 宿主可以直接指定读取 [SKILL.md](SKILL.md)。先试一个不涉及上架的请求：
+
+> 用 `$vrchat-studio` 做一件 PC VRChat 的冬季短披肩。我已有合法的目标头像和 FBX，不用重新建模。先输出适配计划和测试包，用正侧背、抬手、低头的证据验收；停在 BOOTH 草稿，不发布。
+
+### 两个可独立运行的检查
+
+在上面安装 Skill 的同一项目目录运行（Python 3.9+，无额外依赖）：
+
+```sh
+python3 .agents/skills/vrchat-studio/scripts/doctor.py /path/to/unity-project
+python3 .agents/skills/vrchat-studio/scripts/release_gate.py /path/to/release.json
+```
+
+- **`doctor.py`**：只读检查 Unity 工程结构、编辑器版本和声明的包。不安装软件或修改工程。
+- **`release_gate.py`**：对照 [发布记录格式](references/manifest.md) 检查最终 ZIP 的 SHA-256 和对应证据。包改了，旧证据不会自动算数。脚本通过不代表获得了发布授权。
+
+Windows 上如果没有 `python3` 命令，可用 `py -3`。
+
+## 验证范围
+
+- 当前两项工具是**环境预检**和**发布记录检查**。建模、Unity 操作与 BOOTH 发布由代理借助实际可用的工具执行；这个仓库不提供一键上架程序。
+- Windows Unity 工程的预检已跑过，发布检查含 7 个自动化测试。**尚未用这套 Skill 从零跑完一个新品的联机验证与发布**，也不声称支持其他市场。
+- 不附带付费头像、Unity / VRChat SDK 或商品素材。没有联机证据就不要写「联机通过」。更新原商品时，默认保留旧下载文件。
+
+## English overview
+
+**VRChat Studio** is an Agent Skill for creating VRChat products: outfits, hair, accessories, worlds, and source assets. It guides market research, original design, tool-agnostic asset production, evidence-based QA, buyer documentation, and listing updates. **BOOTH is the only marketplace supported in v0.1.**
+
+Clone the repository into `.agents/skills/vrchat-studio` in your project, then invoke `$vrchat-studio`. Start with a prototype or a draft and explicitly specify which results you need. Blender is optional; a legally usable model can be imported directly. The included scripts check Unity project metadata and the consistency of release evidence. They don't validate live multiplayer, upload assets, or publish listings.
+
+[Workflow](SKILL.md) · [QA guide](references/qa-release.md) · [BOOTH listing and upgrade guide](references/listing-updates.md)
+
+MIT-licensed. Not affiliated with VRChat or BOOTH.
 
