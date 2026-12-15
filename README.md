@@ -4,7 +4,7 @@
 
 [English overview](#english-overview) · [快速开始](#快速开始) · [验证范围](#验证范围) · [MIT License](LICENSE)
 
-**当前版本：v0.1 · 支持的商品平台：BOOTH**
+**当前版本：v0.1.1 · 支持的商品平台：BOOTH**
 
 VRChat Studio 是给 Codex 等支持 Agent Skills 的工具用的制作工作流。不绑定 Blender：你可以从草图开始，也可以导入有合法使用权的 FBX，直接做适配和验收。它记住每一版验过什么、哪些功能还没实测，以及老买家如何升级。
 
@@ -45,6 +45,10 @@ python3 .agents/skills/vrchat-studio/scripts/release_gate.py /path/to/release.js
 
 Windows 上如果没有 `python3` 命令，可用 `py -3`。
 
+## 商品项目如何用 Git
+
+商品项目与 Skill 分开管理：在 `feature/v0.1.0` 开发，从它切出 `release/v0.1.0` 做验收和打包，通过后合入 `main` 并打 `v0.1.0` 标签。发布记录同时保留提交与 ZIP 的 SHA-256。[查看完整分支规范](references/git-workflow.md)。
+
 ## 验证范围
 
 - 当前两项工具是**环境预检**和**发布记录检查**。建模、Unity 操作与 BOOTH 发布由代理借助实际可用的工具执行；这个仓库不提供一键上架程序。
@@ -53,7 +57,7 @@ Windows 上如果没有 `python3` 命令，可用 `py -3`。
 
 ## English overview
 
-**VRChat Studio** is an Agent Skill for creating VRChat products: outfits, hair, accessories, worlds, and source assets. It guides market research, original design, tool-agnostic asset production, evidence-based QA, buyer documentation, and listing updates. **BOOTH is the only marketplace supported in v0.1.**
+**VRChat Studio** is an Agent Skill for creating VRChat products: outfits, hair, accessories, worlds, and source assets. It guides market research, original design, tool-agnostic asset production, evidence-based QA, buyer documentation, and listing updates. **BOOTH is the only marketplace supported in the v0.1 series.**
 
 Clone the repository into `.agents/skills/vrchat-studio` in your project, then invoke `$vrchat-studio`. Start with a prototype or a draft and explicitly specify which results you need. Blender is optional; a legally usable model can be imported directly. The included scripts check Unity project metadata and the consistency of release evidence. They don't validate live multiplayer, upload assets, or publish listings.
 

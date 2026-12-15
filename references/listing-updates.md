@@ -1,5 +1,7 @@
 # BOOTH listing and updates
 
+When preparing a version, follow the [Git release workflow](git-workflow.md) and record the release candidate commit with the package hash. A Git tag is not evidence that a BOOTH listing went live.
+
 - Build the ZIP from a clean output directory; inspect paths and extensions. Exclude bought avatars, unrelated Unity packages, caches, settings, credentials and internal QA sources. List dependencies separately.
 - Japanese buyer text: say what the buyer gets, which avatar/platform/version is supported, what's not included, and the exact install and uninstall steps. Use shots of the actual product with shots accurately labeled Blender render / Unity Editor / VRChat runtime. Include reproducible performance numbers if claiming them.
 - Updates: with both packages installed in a disposable project, swap only the old scene instance; show the unrelated controls survived and old controls aren't duplicated. Preserve old package/download entitlement and price unless authorized to change. BOOTH can enable multiple files for previous purchasers; [its replacement guidance](https://booth.pixiv.help/hc/ja/articles/115003627093) says removing a file removes previous buyers' ability to obtain that file.
